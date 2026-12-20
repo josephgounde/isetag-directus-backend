@@ -26,8 +26,11 @@ repository secrets, and in a password manager.
 | IP / hostname | `78.24.248.110` / `vps127210.serveur-vps.net` |
 | OS | Ubuntu 24.04 LTS, 2 vCPU, 4 GB RAM, 100 GB |
 | Stack | Docker + Compose; Directus 11.17.4, PostgreSQL 16, Nginx 1.27 |
-| Project folder | `/opt/isetag` (a copy of this repo, **not** a git clone) |
+| Project folder | `/opt/isetag` (only the files the server runs, see §3.3; **not** a git clone) |
 | Repos | backend: `josephgounde/isetag-directus-backend`; frontend: `warEnd237/ISETAG-frontend` |
+| Website | Live at `https://isetag-univ.net` since 2026-12-20, open to search engines |
+| Publishing | A push to the frontend's `main`, or **Run workflow** in its Actions tab, builds and uploads the site |
+| Content edits | Appear only after the next build (the automatic rebuild is not restored, §6) |
 
 ```
 isetag-univ.net, www, preview ─┐
@@ -430,12 +433,27 @@ and there is no rate limit, so someone could fill the disk.
 
 ## 8. Open items (2026-12-20)
 
-- [ ] Frontend: change `DEPLOY_HOST`, run the workflow (site returns 403 until then).
-- [ ] Frontend: `environment.ts` has `indexable: false`, so search engines are told not to index the live site. Set to `true` at launch.
-- [ ] Restore the rebuild Flow (§6).
-- [ ] Free space in the `pre-inscription@` mailbox.
-- [ ] Republish the 3 news articles; create ISETAG staff accounts.
-- [ ] Remove `/opt/isetag/restore/` (initial dev dump) once backups are copied off-server.
+**Server and accounts**
+
+- [ ] Restore the rebuild Flow (§6). The frontend repo owner must create the token.
+- [ ] Free space in the `pre-inscription@` mailbox (it rejected the notification when over quota), then test a pre-registration.
+- [ ] Copy the server backups to another machine (§4.4), then remove `/opt/isetag/restore/` (initial dev dump).
+- [ ] Create ISETAG staff accounts in Directus.
+
+**Waiting on the school**
+
+- [ ] New admission dates (the site still shows 11 and 16 September 2026, both past).
+- [ ] List of Master programmes (the tab is empty).
+- [ ] Real teaching staff (four identical cards are shown).
+- [ ] Contacts and timetables still marked "à communiquer" or "à publier" on Vie campus.
+- [ ] Social media addresses, privacy policy and legal notice.
+- [ ] Whether health programmes are offered (the search description mentions them; no pôle does).
+- [ ] Recent news articles (all are dated February 2026).
+
+**Frontend**
+
+- [ ] The scholarships "En savoir plus" link leads nowhere.
+- [ ] No French/English switch, and the English pages are largely in French.
 
 ## Related files
 
