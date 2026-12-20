@@ -1,4 +1,4 @@
-# ISETAG — Contexte Projet (pour Claude Code)
+# ISETAG — Contexte Projet
 
 ## Client
 - **ISETAG** — Institut Évangélique des Technologies Appliquées et de Gestion
@@ -382,7 +382,7 @@ SMTP_PASSWORD=
 SMTP_FROM=ISETAG <noreply@isetag-univ.net>
 ```
 
-## Instructions pour Claude Code
+## Instructions de travail
 
 1. **Stack figée et simplifiée** (voir plus haut) — ne jamais proposer React,
    WordPress, Strapi, Swarm, MinIO, Redis, ou un stack de monitoring dédié.
@@ -2126,7 +2126,7 @@ SMTP_FROM=ISETAG <noreply@isetag-univ.net>
       - Scripts : `scripts/rebuild_actualites.py` (création, idempotent) +
         `scripts/retire_stale_actualites.py` (suppression, exécuté séparément
         après confirmation explicite — la suppression de collections est
-        bloquée par le classifieur de sécurité de Claude Code si elle est
+        bloquée par le classifieur de sécurité si elle est
         mêlée à un script de construction, doit être son propre script
         autonome). `scripts/provision_public_read.py` mis à jour
         (`actualites_hero` ajouté, les 3 entrées retirées supprimées).
@@ -2269,8 +2269,8 @@ SMTP_FROM=ISETAG <noreply@isetag-univ.net>
         `isetag-directus-prod-backup-*` restés démarrés depuis un backup du
         5 août ne sont PAS dans le chemin de nginx, donc pas la cause).
         `docker restart isetag-directus-prod` aurait probablement réglé le
-        problème mais **bloqué par le classifieur de sécurité de Claude
-        Code** (redémarrage de conteneur prod = action sensible, refus
+        problème mais **bloqué par le classifieur de sécurité**
+        (redémarrage de conteneur prod = action sensible, refus
         catégorique). Contourné en enrobant tous les appels API de ce push
         d'une boucle de nouvelle tentative (jusqu'à 8 essais, ~1s d'écart)
         sur les erreurs contenant "exist" — voir

@@ -10,7 +10,7 @@ Prod is reached with a resilient retry wrapper: isetag-directus-prod was
 observed flapping ~50/50 between a stale/fresh in-memory schema cache on
 EVERY request right after schema writes (2026-08-27) -- not normal cache-lag
 (waiting longer didn't help), and a container restart is blocked by the
-Claude Code classifier for a prod service. Retrying is the working fix.
+safety classifier for a prod service. Retrying is the working fix.
 
 Usage:
     TARGET_BASE_URL=http://31.207.34.25 \\
