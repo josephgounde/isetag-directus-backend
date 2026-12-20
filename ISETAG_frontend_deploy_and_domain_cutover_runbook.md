@@ -85,11 +85,16 @@ apt-get -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin do
 
 ### 3.3 Project files
 
+Copy only what the server uses. Never copy the whole repository: project notes,
+documentation and dev files have no place on the server.
+
 **PC**, from the repo root:
 
 ```bash
-git archive --format=tar HEAD | ssh -i ~/.ssh/isetag_vps_ed25519 root@SERVER "mkdir -p /opt/isetag && tar -x -C /opt/isetag"
+git archive --format=tar HEAD cms docker/prod nginx-prod scripts/backup.sh scripts/server | ssh -i ~/.ssh/isetag_vps_ed25519 root@SERVER "mkdir -p /opt/isetag && tar -x -C /opt/isetag"
 ```
+
+`scripts/server/` is needed only for setup (§3.4 and §3.9) and is removed afterwards.
 
 ### 3.4 Firewall and fail2ban
 
@@ -232,7 +237,7 @@ docker exec isetag-nginx-prod nginx -t && docker exec isetag-nginx-prod nginx -s
 
 ### 3.9 Schedules and helper scripts
 
-See `scripts/server/README.md`.
+See `scripts/server/README.md` in the repo.
 
 ```bash
 cd /opt/isetag/scripts/server
@@ -241,6 +246,12 @@ install -m 644 cron-isetag-certbot  /etc/cron.d/isetag-certbot
 install -m 755 isetag-certbot-renew     /usr/local/sbin/
 install -m 700 isetag-set-smtp-password /usr/local/sbin/
 /usr/local/sbin/isetag-certbot-renew && echo renewal OK
+```
+
+Once these and the fail2ban file (§3.4) are installed, remove the setup copies:
+
+```bash
+cd /opt/isetag && rm -r scripts/server
 ```
 
 ### 3.10 Deploy user for GitHub Actions
@@ -318,8 +329,8 @@ docker exec isetag-nginx-prod nginx -t && docker exec isetag-nginx-prod nginx -s
 ```
 
 The server is not a git checkout: copy changed files from the PC (`scp`, or
-repeat §3.3, which leaves `.env.prod`, uploads and backups untouched), and commit
-them in the repo.
+repeat §3.3, which leaves `.env.prod`, uploads and backups untouched, then remove
+`scripts/server/` again), and commit them in the repo.
 
 ### 4.4 Backups
 
