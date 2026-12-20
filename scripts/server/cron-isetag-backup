@@ -1,0 +1,2 @@
+# Sauvegarde quotidienne de la base et des images (7 jours conserves).
+30 2 * * * root cd /opt/isetag && umask 077 && bash scripts/backup.sh prod >>/var/log/isetag-backup.log 2>&1

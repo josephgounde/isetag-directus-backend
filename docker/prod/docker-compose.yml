@@ -67,11 +67,9 @@ services:
       # this change) -- only `fields=*` wildcard expansion flapped.
       CACHE_ENABLED: "false"
       CORS_ENABLED: "true"
-      # isetag-univ.net/www: futur domaine réel (DNS pas encore basculé, WordPress
-      # dessus pour l'instant) ; isetag.web.app: hébergement Firebase actuel du
-      # frontend ; 31-207-34-25.sslip.io: origine directe utilisée pour les tests ;
-      # localhost:4200/4201: dev local de Djo contre le contenu prod.
-      CORS_ORIGIN: "https://isetag-univ.net,https://www.isetag-univ.net,https://isetag.web.app,https://31-207-34-25.sslip.io,http://localhost:4200,http://localhost:4201"
+      # Domaine public + preview (formulaires appeles depuis le navigateur),
+      # ancien hebergement Firebase, et dev local contre le contenu prod.
+      CORS_ORIGIN: "https://isetag-univ.net,https://www.isetag-univ.net,https://preview.isetag-univ.net,https://isetag.web.app,http://localhost:4200,http://localhost:4201"
       EMAIL_TRANSPORT: smtp
       EMAIL_SMTP_HOST: ${SMTP_HOST}
       EMAIL_SMTP_PORT: ${SMTP_PORT}
@@ -92,15 +90,10 @@ services:
   # Pas de service "frontend" : le site public est un build Angular statique (SSG),
   # deploye par la CI GitHub Actions (rsync) directement dans /opt/isetag/frontend/dist
   # sur le VPS -- aucun serveur Node/SSR a faire tourner, nginx sert les fichiers
-  # directement (voir nginx/conf.d/isetag-prod.conf).
+  # directement (voir nginx-prod/conf.d/).
 
-  # Config cible une fois le DNS isetag-univ.net/cms.isetag-univ.net basculé
-  # vers ce VPS (sert nginx/conf.d/isetag-prod.conf). Pas encore ce qui tourne
-  # réellement aujourd'hui : voir isetag-nginx-prod (nginx-prod/conf.d/,
-  # hostname sslip.io + cms.isetag-univ.net + preview.isetag-univ.net),
-  # actuellement démarré manuellement en dehors de ce compose (mêmes mounts
-  # que ci-dessous, plus /opt/isetag/frontend/dist -- voir
-  # ISETAG_manual_deploy_runbook.txt). À fusionner une fois le DNS prêt.
+  # Sert les configs de nginx-prod/conf.d : cms (Directus), preview et le site
+  # public (build statique). Certificats : service certbot ci-dessous.
   nginx:
     image: nginx:1.27-alpine
     container_name: isetag-nginx-prod
@@ -111,9 +104,7 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ../../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ../../nginx/conf.d:/etc/nginx/conf.d:ro
-      - ../../nginx/snippets:/etc/nginx/snippets:ro
+      - ../../nginx-prod/conf.d:/etc/nginx/conf.d:ro
       - certbot_webroot:/var/www/certbot:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - ../../frontend/dist:/opt/isetag/frontend/dist:ro
