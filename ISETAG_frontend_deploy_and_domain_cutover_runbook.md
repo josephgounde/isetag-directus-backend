@@ -30,7 +30,7 @@ repository secrets, and in a password manager.
 | Repos | backend: `josephgounde/isetag-directus-backend`; frontend: `warEnd237/ISETAG-frontend` |
 | Website | Live at `https://isetag-univ.net` since 2026-12-20, open to search engines |
 | Publishing | A push to the frontend's `main`, or **Run workflow** in its Actions tab, builds and uploads the site |
-| Content edits | Appear only after the next build (the automatic rebuild is not restored, §6) |
+| Content edits | A save in Directus starts a build; the change is live about a minute later (§6) |
 
 ```
 isetag-univ.net, www, preview ─┐
@@ -248,6 +248,7 @@ install -m 644 cron-isetag-backup   /etc/cron.d/isetag-backup
 install -m 644 cron-isetag-certbot  /etc/cron.d/isetag-certbot
 install -m 755 isetag-certbot-renew     /usr/local/sbin/
 install -m 700 isetag-set-smtp-password /usr/local/sbin/
+install -m 700 isetag-set-github-token  /usr/local/sbin/
 /usr/local/sbin/isetag-certbot-renew && echo renewal OK
 ```
 
@@ -385,30 +386,35 @@ notification (`over quota` in the Directus log).
 
 ---
 
-## 6. Automatic rebuild on content change (not yet restored)
+## 6. Automatic rebuild on content change
 
-The site is static, so content edits appear only after a rebuild. Until this Flow
-is recreated, run the workflow by hand after editing.
+The site is static, so content edits appear only after a build. The Directus Flow
+**Rebuild website on content change** starts one by itself, about a minute after a save.
 
-1. The **repo owner** creates a fine-grained token: repository `ISETAG-frontend`
-   only, permission **Actions: Read and write**.
-2. Test it (expect 204):
+- **Trigger:** Event Hook, *action (non-blocking)*, `items.create`, `items.update`,
+  `items.delete`, on every content collection **except** `admission_applications`,
+  `admission_applications_files` and `contact_messages` (55 of 58). Activity and
+  log tracking is off.
+- **Operation:** Request URL, `POST`
+  `https://api.github.com/repos/warEnd237/ISETAG-frontend/actions/workflows/deployWebhook.yml/dispatches`,
+  body `{"ref":"main"}`, header `Authorization: Bearer {{$env.GITHUB_DISPATCH_TOKEN}}`.
+- **Token:** fine-grained, created by the **repo owner**: repository `ISETAG-frontend`
+  only, permission **Actions: Read and write**. It lives in `.env.prod`
+  (`GITHUB_DISPATCH_TOKEN`), not in the database.
 
-   ```bash
-   curl -s -X POST -H "Authorization: Bearer <token>" -H "Accept: application/vnd.github+json" \
-     https://api.github.com/repos/warEnd237/ISETAG-frontend/actions/workflows/deployWebhook.yml/dispatches -d '{"ref":"main"}'
-   ```
+**When the token expires** (builds stop starting, edits no longer appear), get a new
+one and run from a PC:
 
-3. Create the Flow in Directus (Settings → Flows):
-   - **Trigger:** Event Hook, *action (non-blocking)*, scope `items.create`, `items.update`, `items.delete`.
-   - **Collections:** every content collection, **excluding** `admission_applications`,
-     `admission_applications_files` and `contact_messages` (55 of the 58).
-   - **Operation:** Webhook / Request URL, `POST` to the URL above, headers
-     `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`,
-     `Content-Type: application/json`, body `{"ref":"main"}`.
-4. Edit any content and check that a run appears under Actions.
+```bash
+ssh -t -i $HOME/.ssh/isetag_vps_ed25519 root@78.24.248.110 isetag-set-github-token
+```
 
-There is no debouncing: several quick edits start several builds.
+A restore from a server backup brings the Flow back. On a rebuild from a dev dump it
+must be created again with the settings above. A collection added later must be added
+to the trigger.
+
+Each save asks for a build. The frontend workflow runs one at a time (`concurrency`):
+the running build finishes, and only the latest waiting request runs after it.
 
 ---
 
@@ -435,7 +441,7 @@ and there is no rate limit, so someone could fill the disk.
 
 **Server and accounts**
 
-- [ ] Restore the rebuild Flow (§6). The frontend repo owner must create the token.
+- [ ] Note the expiry date of the rebuild token (§6).
 - [ ] Free space in the `pre-inscription@` mailbox (it rejected the notification when over quota), then test a pre-registration.
 - [ ] Copy the server backups to another machine (§4.4), then remove `/opt/isetag/restore/` (initial dev dump).
 - [ ] Create ISETAG staff accounts in Directus.

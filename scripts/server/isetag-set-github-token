@@ -1,0 +1,22 @@
+#!/bin/bash
+# Saisit le jeton GitHub sans l'afficher, le teste, l'ecrit dans .env.prod, redemarre Directus.
+# Le test demande une reconstruction du site (main), ce qui est sans risque.
+set -e
+cd /opt/isetag
+read -rsp "GitHub token (github_pat_...): " t; echo
+t="${t//[$'\r\n\t ']/}"
+[[ "$t" =~ ^github_pat_[A-Za-z0-9_]+$ ]] || { echo "This does not look like a fine-grained token. Nothing changed."; exit 1; }
+
+code=$(printf 'header = "Authorization: Bearer %s"\n' "$t" | curl -s -o /dev/null -w "%{http_code}" -m 30 -K - \
+  -X POST -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/warEnd237/ISETAG-frontend/actions/workflows/deployWebhook.yml/dispatches \
+  -d '{"ref":"main"}')
+[ "$code" = 204 ] || { echo "GitHub refused the token (HTTP $code). Nothing changed."; exit 1; }
+echo "GitHub accepted the token: a build has started."
+
+umask 077
+grep -v '^GITHUB_DISPATCH_TOKEN=' .env.prod > .env.prod.tmp
+printf "GITHUB_DISPATCH_TOKEN=%s\n" "$t" >> .env.prod.tmp
+mv .env.prod.tmp .env.prod
+docker compose -f docker/prod/docker-compose.yml --env-file .env.prod up -d --wait directus
+echo "Saved. Directus restarted."

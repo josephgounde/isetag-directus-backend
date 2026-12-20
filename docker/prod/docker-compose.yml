@@ -78,7 +78,9 @@ services:
       EMAIL_FROM: ${SMTP_FROM}
       ADMISSIONS_EMAIL: ${ADMISSIONS_EMAIL}
       CONTACT_EMAIL: ${CONTACT_EMAIL}
-      FLOWS_ENV_ALLOW_LIST: PUBLIC_URL,ADMISSIONS_EMAIL,CONTACT_EMAIL
+      # Jeton "Actions" du depot frontend (scripts/server/isetag-set-github-token), lu par le Flow de reconstruction.
+      GITHUB_DISPATCH_TOKEN: ${GITHUB_DISPATCH_TOKEN:-}
+      FLOWS_ENV_ALLOW_LIST: PUBLIC_URL,ADMISSIONS_EMAIL,CONTACT_EMAIL,GITHUB_DISPATCH_TOKEN
     volumes:
       - ../../cms/uploads:/directus/uploads
       - ../../cms/extensions:/directus/extensions
