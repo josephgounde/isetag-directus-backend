@@ -443,7 +443,7 @@ and there is no rate limit, so someone could fill the disk.
 
 - [ ] Note the expiry date of the rebuild token (§6).
 - [ ] Free space in the `pre-inscription@` mailbox (it rejected the notification when over quota), then test a pre-registration.
-- [ ] Copy the server backups to another machine (§4.4), then remove `/opt/isetag/restore/` (initial dev dump).
+- [x] Copy the server backups to another machine (§4.4), then remove the initial dev dump from `/opt/isetag/restore/` (done 2026-12-20; repeat the copy weekly).
 - [ ] Create ISETAG staff accounts in Directus.
 
 **Waiting on the school**
