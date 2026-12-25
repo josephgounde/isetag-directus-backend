@@ -4011,7 +4011,7 @@ fields:
       group: null
       hidden: false
       interface: input-multiline
-      note: Citation étudiant courte (ex. section Vie sur nos Campus)
+      note: Première citation étudiant (colonne droite, section Vie sur nos Campus)
       options: null
       readonly: false
       required: false
@@ -4144,6 +4144,166 @@ fields:
       width: half
     schema:
       name: quote_program
+      table: accueil_vie_campus_teaser
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: accueil_vie_campus_teaser
+    field: quote2_text_fr
+    type: text
+    meta:
+      collection: accueil_vie_campus_teaser
+      conditions: null
+      display: null
+      display_options: null
+      field: quote2_text_fr
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: Seconde citation étudiant (colonne gauche, section Vie sur nos Campus)
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 13
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: quote2_text_fr
+      table: accueil_vie_campus_teaser
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: accueil_vie_campus_teaser
+    field: quote2_text_en
+    type: text
+    meta:
+      collection: accueil_vie_campus_teaser
+      conditions: null
+      display: null
+      display_options: null
+      field: quote2_text_en
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 14
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: quote2_text_en
+      table: accueil_vie_campus_teaser
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: accueil_vie_campus_teaser
+    field: quote2_author
+    type: string
+    meta:
+      collection: accueil_vie_campus_teaser
+      conditions: null
+      display: null
+      display_options: null
+      field: quote2_author
+      group: null
+      hidden: false
+      interface: input
+      note: 'Ex. "Charles Mengue"'
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 15
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: quote2_author
+      table: accueil_vie_campus_teaser
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: accueil_vie_campus_teaser
+    field: quote2_program
+    type: string
+    meta:
+      collection: accueil_vie_campus_teaser
+      conditions: null
+      display: null
+      display_options: null
+      field: quote2_program
+      group: null
+      hidden: false
+      interface: input
+      note: 'Ex. "L3 BTP et Génie Civil"'
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 16
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: quote2_program
       table: accueil_vie_campus_teaser
       data_type: character varying
       default_value: null
