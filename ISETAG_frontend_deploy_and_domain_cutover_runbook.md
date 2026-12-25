@@ -28,7 +28,7 @@ repository secrets, and in a password manager.
 | Stack | Docker + Compose; Directus 11.17.4, PostgreSQL 16, Nginx 1.27 |
 | Project folder | `/opt/isetag` (only the files the server runs, see §3.3; **not** a git clone) |
 | Repos | backend: `josephgounde/isetag-directus-backend`; frontend: `warEnd237/ISETAG-frontend` |
-| Website | Live at `https://isetag-univ.net` since 2026-12-20, open to search engines |
+| Website | Live at `https://isetag-univ.net` since 2026-12-20, open to search engines. `www.isetag-univ.net` and plain `http` redirect (301) to it; canonical, sitemap and robots use the same address (set in the frontend's `environment.ts`, `domaineCanonique`) |
 | Publishing | A push to the frontend's `main`, or **Run workflow** in its Actions tab, builds and uploads the site |
 | Content edits | A save in Directus starts a build; the change is live about a minute later (§6) |
 
